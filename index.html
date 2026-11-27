@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8f2">
+  <meta name="description" content="A little company for your long workdays. DeskPet is a virtual cat that lives on your desktop, reacts to your day and loves to play.">
+  <meta property="og:title" content="DeskPet — A little company for your long workdays">
+  <meta property="og:description" content="Meet the little cat that keeps you company while you work.">
+  <meta property="og:type" content="website">
+  <title>DeskPet — A little company for your long workdays</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site-config.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="DeskPet home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" role="img"><path d="M9 17 8 7c-.1-1.1 1.1-1.8 2-1.1l8 6.1c1.3-.3 2.7-.3 4 0l8-6.1c.9-.7 2.1 0 2 1.1L31 17c1.1 1.8 1.7 3.8 1.7 6 0 7.1-5.7 12.8-12.7 12.8S7.3 30.1 7.3 23c0-2.2.6-4.2 1.7-6Z" fill="currentColor"/><path d="M14.3 23.1c1.1-1.2 2.8-1.2 3.9 0M21.8 23.1c1.1-1.2 2.8-1.2 3.9 0M19.9 25.8l-1.7 1.5h3.4l-1.7-1.5Z" fill="none" stroke="#fffaf3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 28.2 5.8 30M29 28.2l5.2 1.8" stroke="#fffaf3" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </span>
+        <span>DeskPet</span>
+        <span class="brand-beta">EARLY ACCESS</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="#meet">Meet your pet</a>
+        <a href="#play">How to play</a>
+        <a href="#setup">Getting started</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#download">Get DeskPet <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero section-shell">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR DESKTOP, A LITTLE LESS LONELY</div>
+          <h1>A little company<br>for your <span>long workdays.</span></h1>
+          <p class="hero-lede">Meet the tiny cat that hangs out on your desktop, reacts to your day and occasionally demands a little playtime.</p>
+
+          <div class="hero-actions">
+            <a class="button button-primary download-link" data-download="mac" href="#download" aria-disabled="true">
+              <span class="platform-symbol" aria-hidden="true">⌘</span>
+              <span class="download-label">macOS build coming soon</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="button button-soft download-link" data-download="win" href="#download" aria-disabled="true">
+              <span class="platform-symbol windows-symbol" aria-hidden="true">⊞</span>
+              <span class="download-label">Windows build coming soon</span>
+            </a>
+          </div>
+          <p class="hero-footnote"><span class="tiny-paw" aria-hidden="true">✦</span> Free during early access <span class="footnote-sep">·</span> Windows and macOS</p>
+        </div>
+
+        <div class="hero-art" aria-label="Illustration of DeskPet sitting on a computer desktop">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <span class="float-star star-one" aria-hidden="true">✳</span>
+          <span class="float-star star-two" aria-hidden="true">✦</span>
+          <span class="float-heart" aria-hidden="true">♥</span>
+          <div class="desktop-window">
+            <div class="desktop-menubar" aria-hidden="true">
+              <div class="menubar-side"><span>●</span><span>Desktop</span></div>
+              <div class="menubar-side"><span class="menubar-paw">🐾</span><span>9:41</span></div>
+            </div>
+            <div class="app-window" aria-hidden="true">
+              <div class="window-topbar">
+                <div class="window-dots"><i></i><i></i><i></i></div>
+                <span class="window-title">a very important work day</span>
+                <span class="window-menu">•••</span>
+              </div>
+              <div class="window-content">
+                <div class="fake-sidebar"><span></span><span></span><span></span><span></span></div>
+                <div class="fake-workspace">
+                  <div class="fake-line line-short"></div>
+                  <div class="fake-line line-long"></div>
+                  <div class="fake-line line-mid"></div>
+                  <div class="fake-code-block"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="fake-line line-low"></div>
+                </div>
+              </div>
+            </div>
+            <div class="desktop-dock" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+            <div class="hero-pet-overlay">
+              <div class="pet-card-bubble">You’ve got this! <span>♡</span></div>
+              <div class="hero-cat-media media-slot" data-asset-slot>
+                <img src="assets/gifs/hero.gif" alt="DeskPet cat peeking onto a desktop screen and waving hello" data-asset-image>
+                <div class="cat-fallback hero-cat-fallback" aria-hidden="true">
+                  <svg viewBox="0 0 250 230">
+                    <ellipse cx="125" cy="210" rx="78" ry="12" fill="#28233c" opacity=".10"/>
+                    <path d="M62 151c-29 5-42-7-37-27 3-12 14-19 27-17" fill="none" stroke="#d58a55" stroke-width="15" stroke-linecap="round"/>
+                    <path d="M86 123c-20 19-24 43-17 68 7 24 32 30 61 30 35 0 59-13 58-39-1-27-12-48-34-60Z" fill="#f5eee5" stroke="#3d3342" stroke-width="5"/>
+                    <path d="M77 64 73 17c-1-7 7-11 13-7l35 28M173 64l4-47c1-7-7-11-13-7l-35 28" fill="#f5eee5" stroke="#3d3342" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="m83 50-2-24 25 19M167 50l2-24-25 19" fill="#e5a17b"/>
+                    <ellipse cx="125" cy="91" rx="65" ry="58" fill="#f5eee5" stroke="#3d3342" stroke-width="5"/>
+                    <path d="M72 82c7-28 26-45 53-45 22 0 43 14 53 38-15-10-25-12-38-8-18 6-39 4-68 15Z" fill="#d58a55"/>
+                    <path d="M99 91c5-7 14-7 19 0M137 91c5-7 14-7 19 0" stroke="#3d3342" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <path d="m125 105-6 5 12 0Z" fill="#d98283"/>
+                    <path d="M125 110v5m0 0c-7 7-14 7-20 2m20-2c7 7 14 7 20 2" stroke="#3d3342" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path d="M87 110 56 105m32 15-31 5m107-15 31-5m-31 15 31 5" stroke="#3d3342" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M96 174c-17 8-17 25-5 29 10 4 20-2 25-10m39-19c16 8 16 24 4 29-10 4-19-2-24-10" fill="#f5eee5" stroke="#3d3342" stroke-width="4"/>
+                    <path d="M104 166c9 8 35 8 44 0" stroke="#d58a55" stroke-width="5" fill="none" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-caption"><span class="caption-paw">✿</span><span>Small paws. Big moral support.</span></div>
+        </div>
+      </div>
+      <div class="hero-bottom container">
+        <span>MADE FOR THE LITTLE MOMENTS BETWEEN BIG TASKS</span>
+        <div class="scroll-cue"><span></span> TAKE A LOOK AROUND</div>
+      </div>
+    </section>
+
+    <!-- REACTIONS -->
+    <section class="section section-paper" id="meet">
+      <div class="container">
+        <div class="section-intro centered-intro">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> A COMPANION WITH A LITTLE PERSONALITY</span>
+          <h2>It notices your day.<br><span>And makes it its day, too.</span></h2>
+          <p>Your cat has its own little routine — quietly keeping you company from morning focus to late-night rest.</p>
+        </div>
+
+        <div class="companion-showcase" id="companion-showcase" aria-label="DeskPet daily routine animation showcase">
+          <div class="showcase-stage" id="showcase-stage">
+            <img
+              class="showcase-layer is-active"
+              src="assets/gifs/reactions/blinkingMov.gif"
+              alt="DeskPet cat sitting quietly and blinking"
+              decoding="async"
+              data-showcase-layer="0"
+            >
+            <img
+              class="showcase-layer"
+              src=""
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              data-showcase-layer="1"
+            >
+            <div class="cat-fallback showcase-cat-fallback" aria-hidden="true">
+              <span class="fallback-spark">✦</span>
+              <span class="fallback-cat">🐱</span>
+              <span class="fallback-shadow"></span>
+            </div>
+          </div>
+          <div class="showcase-caption-wrap" id="showcase-caption-wrap" aria-live="off">
+            <p class="showcase-caption is-active" data-showcase-caption="0">Keeping you quiet company while the day begins.</p>
+            <p class="showcase-caption" aria-hidden="true" data-showcase-caption="1"></p>
+          </div>
+        </div>
+
+        <div class="mood-note"><span class="note-icon">✳</span><p>It's not trying to manage your day. It's just happy to be part of it.</p></div>
+      </div>
+    </section>
+
+    <!-- HOW TO PLAY -->
+    <section class="section section-lavender" id="play">
+      <div class="container">
+        <div class="section-intro centered-intro">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> A VERY IMPORTANT PART OF THE JOB</span>
+          <h2>Work is better with<br><span>play breaks.</span></h2>
+          <p>Three little ways to remind your cat who's in charge. (Spoiler: it's the cat.)</p>
+        </div>
+
+        <div class="play-grid">
+          <article class="play-card play-card-peach">
+            <div class="play-card-top"><span class="play-number">01</span><span class="play-card-icon">♡</span></div>
+            <div class="play-copy"><h3>Give it a pet</h3><p>Move over your cat and stroke it gently. A little affection goes a long way.</p></div>
+            <div class="play-demo media-slot" data-asset-slot>
+              <img src="assets/gifs/actions/pet.gif" alt="Petting the DeskPet cat" data-asset-image>
+              <div class="cat-fallback simple-fallback" aria-hidden="true"><span class="hand-doodle">✋</span><span>🐱</span><span class="heart-doodle">♡</span></div>
+            </div>
+            <div class="card-foot"><span>MOVE &amp; STROKE</span><span>↗</span></div>
+          </article>
+
+          <article class="play-card play-card-yellow">
+            <div class="play-card-top"><span class="play-number">02</span><span class="play-card-icon">↗</span></div>
+            <div class="play-copy"><h3>Move it around</h3><p>Click, hold and drag your companion anywhere on your screen. It remembers where you leave it.</p></div>
+            <div class="play-demo media-slot" data-asset-slot>
+              <img src="assets/gifs/actions/drag.gif" alt="Dragging the DeskPet cat around the screen" data-asset-image>
+              <div class="cat-fallback simple-fallback drag-fallback" aria-hidden="true"><span>🐱</span><i class="drag-trail"></i><span class="drag-cursor">↖</span></div>
+            </div>
+            <div class="card-foot"><span>CLICK &amp; DRAG</span><span>↗</span></div>
+          </article>
+
+          <article class="play-card play-card-blue">
+            <div class="play-card-top"><span class="play-number">03</span><span class="play-card-icon">⌁</span></div>
+            <div class="play-copy"><h3>Play a little fetch</h3><p>Toss a ball, watch your cat chase it, and enjoy the tiny victory dance.</p></div>
+            <div class="play-demo media-slot" data-asset-slot>
+              <img src="assets/gifs/actions/fetch.gif" alt="Playing fetch with the DeskPet cat" data-asset-image>
+              <div class="cat-fallback simple-fallback fetch-fallback" aria-hidden="true"><span>🐱</span><span class="yarn-ball"></span><i class="fetch-dash">〰</i></div>
+            </div>
+            <div class="card-foot"><span>THROW &amp; CHASE</span><span>↗</span></div>
+          </article>
+        </div>
+        <p class="play-footnote"><span>ⓘ</span><span><strong>macOS fetch:</strong> Hold <kbd>fn</kbd> and tap <kbd>Control</kbd> (or double-press and hold <kbd>fn</kbd>) to bring up the ball. Keep holding <kbd>fn</kbd>, move or flick the mouse to aim, then release <kbd>fn</kbd> to throw. <strong>Windows:</strong> shortcut coming soon.</span></p>
+      </div>
+    </section>
+
+    <!-- AVOIDANCE -->
+    <section class="section section-cream" id="out-of-way">
+      <div class="container">
+        <div class="avoidance-panel">
+          <div class="avoidance-copy">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> CUTE, NOT IN THE WAY</span>
+            <h2>Your screen is<br>your space. <span>We get it.</span></h2>
+            <p>DeskPet is designed to give your work room to breathe. When text, typing or your cursor needs space, your companion can move aside.</p>
+            <div class="avoidance-points"><span><i>✓</i> Makes room for text</span><span><i>✓</i> Moves away from your cursor</span><span><i>✓</i> Keeps out of typing areas</span></div>
+            <p class="privacy-inline"><span>⌂</span> Text detection for this feature is designed to run on your device.</p>
+          </div>
+          <div class="avoidance-demo-wrap">
+            <div class="demo-window-top"><span>TRY A TINY DEMO</span><span class="demo-live"><i></i> INTERACTIVE</span></div>
+            <div class="demo-window" id="demo-stage">
+              <div class="demo-editor-bar"><span></span><span></span><span></span><b>notes-for-today.txt</b></div>
+              <div class="demo-editor-body">
+                <div class="line-numbers">01<br>02<br>03<br>04<br>05</div>
+                <div class="demo-text-lines"><span>Today, I want to...</span><span>finish the important thing</span><span>remember to take a break</span><span>maybe get a snack</span><span class="typing-line"><textarea id="demo-typing-box" aria-label="Try typing in the demo" rows="1" placeholder="type something here…"></textarea></span></div>
+              </div>
+              <div class="demo-cat" id="demo-cat" aria-hidden="true">🐈</div>
+              <span class="demo-callout" id="demo-callout">I'll give you some room!</span>
+            </div>
+            <p class="demo-caption">A tiny website demo of the idea — the desktop app handles real screen avoidance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="section section-download" id="download">
+      <div class="container download-container">
+        <div class="download-intro">
+          <span class="eyebrow light-eyebrow"><span class="eyebrow-dot"></span> YOUR NEW DESK BUDDY AWAITS</span>
+          <h2>Ready to make<br>room for a <span>little friend?</span></h2>
+          <p>Bring DeskPet to your desktop. Start with the basics, and let your companion settle in beside you.</p>
+          <div class="download-mini-points"><span>✳ Free during early access</span><span>✳ No account required for the core pet</span></div>
+        </div>
+        <div class="download-options">
+          <article class="download-card" data-os-card="mac">
+            <div class="download-card-head"><span class="os-logo apple-logo" aria-hidden="true">⌘</span><span class="os-tag">FOR MAC</span></div>
+            <h3>macOS</h3>
+            <p class="build-meta">macOS 14+ <span>·</span> Apple Silicon &amp; Intel</p>
+            <a class="button button-download download-link" data-download="mac" href="#download" aria-disabled="true"><span class="download-label">Build coming soon</span><span>↓</span></a>
+            <p class="download-status" data-download-status="mac">The installer will appear here when the first public build is ready.</p>
+          </article>
+          <article class="download-card" data-os-card="win">
+            <div class="download-card-head"><span class="os-logo windows-logo" aria-hidden="true">⊞</span><span class="os-tag">FOR PC</span></div>
+            <h3>Windows</h3>
+            <p class="build-meta">Windows 10 / 11</p>
+            <a class="button button-download download-link" data-download="win" href="#download" aria-disabled="true"><span class="download-label">Build coming soon</span><span>↓</span></a>
+            <p class="download-status" data-download-status="win">The installer will appear here when the first public build is ready.</p>
+          </article>
+          <p class="download-version">EARLY ACCESS <span>·</span> VERSION <strong data-version>0.1.0</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETUP -->
+    <section class="section section-paper" id="setup">
+      <div class="container setup-container">
+        <div class="section-intro">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> FIRST MEETINGS ARE IMPORTANT</span>
+          <h2>Up and running<br><span>in a few steps.</span></h2>
+          <p>Choose your computer for the right installation notes. You can start with the desktop pet; integrations are optional.</p>
+        </div>
+
+        <div class="setup-card">
+          <div class="setup-tabs" role="tablist" aria-label="Choose your operating system">
+            <button type="button" class="setup-tab is-active" id="tab-mac" role="tab" aria-selected="true" aria-controls="panel-mac" data-os-tab="mac"><span>⌘</span> macOS</button>
+            <button type="button" class="setup-tab" id="tab-win" role="tab" aria-selected="false" aria-controls="panel-win" data-os-tab="win" tabindex="-1"><span>⊞</span> Windows</button>
+          </div>
+          <div class="setup-panel" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac" data-os-panel="mac">
+            <ol class="setup-steps">
+              <li><span class="step-index">01</span><div><h3>Download DeskPet</h3><p>Get the macOS <code>.dmg</code> installer from the download section above.</p></div></li>
+              <li><span class="step-index">02</span><div><h3>Move it to Applications</h3><p>Open the downloaded disk image and drag DeskPet into your Applications folder.</p></div></li>
+              <li><span class="step-index">03</span><div><h3>Allow the permissions you need</h3><p>Screen Recording is used for text avoidance. Accessibility is used for typing detection and the fetch shortcut. You can review these in System Settings → Privacy &amp; Security, then relaunch DeskPet.</p></div></li>
+              <li><span class="step-index">04</span><div><h3>Say hello!</h3><p>Launch DeskPet. Your cat should appear on the desktop; use its menu bar icon to access controls.</p></div></li>
+            </ol>
+            <div class="setup-tip"><span>✳</span><p>If macOS blocks an unsigned build, follow the release-specific installation note supplied with that build. Don't bypass a warning unless you trust the installer source.</p></div>
+          </div>
+          <div class="setup-panel" id="panel-win" role="tabpanel" aria-labelledby="tab-win" data-os-panel="win" hidden>
+            <ol class="setup-steps">
+              <li><span class="step-index">01</span><div><h3>Download DeskPet</h3><p>Get the Windows <code>.exe</code> installer from the download section above.</p></div></li>
+              <li><span class="step-index">02</span><div><h3>Run the installer</h3><p>Open the downloaded file and follow the installation steps.</p></div></li>
+              <li><span class="step-index">03</span><div><h3>Launch DeskPet</h3><p>Open DeskPet from the Start menu. Your cat should appear on the desktop and its controls are available from the system tray.</p></div></li>
+            </ol>
+            <div class="setup-tip"><span>✳</span><p>If Windows SmartScreen appears, verify that you downloaded the installer from the official DeskPet site and check its publisher details before proceeding.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTIONAL INTEGRATIONS -->
+    <section class="section section-cream" id="integrations">
+      <div class="container integration-container">
+        <div class="section-intro intro-split">
+          <div><span class="eyebrow"><span class="eyebrow-dot"></span> OPTIONAL EXTRAS</span><h2>Help your cat get to<br><span>know your workday.</span></h2></div>
+          <p>The desktop pet works on its own. Optional integrations can help it understand more about what you're doing.</p>
+        </div>
+        <div class="integration-grid">
+          <article class="integration-card">
+            <div class="integration-icon chrome-icon">◎</div>
+            <div><span class="integration-label">BROWSER COMPANION</span><h3>Chrome</h3><p>Give your cat a little context about your browsing activity, from checking mail to taking a break.</p></div>
+            <span class="coming-soon">SETUP GUIDE COMING SOON</span>
+          </article>
+          <article class="integration-card">
+            <div class="integration-icon code-icon">&lt;/&gt;</div>
+            <div><span class="integration-label">EDITOR COMPANION</span><h3>VS Code</h3><p>Let your cat follow along with coding sessions, builds and those satisfying little milestones.</p></div>
+            <span class="coming-soon">SETUP GUIDE COMING SOON</span>
+          </article>
+        </div>
+        <p class="integration-note">These integrations are optional and are not required to install or enjoy the core desktop pet.</p>
+      </div>
+    </section>
+
+    <!-- FAQ / DETAILS -->
+    <section class="section section-paper" id="faq">
+      <div class="container faq-container">
+        <div class="section-intro">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> THE PRACTICAL LITTLE DETAILS</span>
+          <h2>A few things<br><span>you might be wondering.</span></h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>Do I need Chrome or VS Code to use DeskPet?<span class="faq-plus">+</span></summary><p>No. The desktop pet is designed to work on its own. Browser and editor integrations are optional extras.</p></details>
+          <details class="faq-item"><summary>What permissions does DeskPet need?<span class="faq-plus">+</span></summary><p>Some features need operating-system permissions. On macOS, Screen Recording is used for text avoidance, while Accessibility is used for typing detection and the fetch shortcut. You can choose whether to grant optional permissions, but the related features may not work without them.</p></details>
+          <details class="faq-item"><summary>Does DeskPet send my screen contents anywhere?<span class="faq-plus">+</span></summary><p>The text-avoidance feature is designed to process screen content locally on your device. Review the privacy information shipped with each release for details about diagnostics, integrations and any data collection.</p></details>
+          <details class="faq-item"><summary>Can I move the cat out of the way?<span class="faq-plus">+</span></summary><p>Yes. Click and hold the cat, then drag it to a spot that feels right. The app is designed to let you place your companion where it suits your workspace.</p></details>
+          <details class="faq-item"><summary>Is DeskPet finished?</summary><p>DeskPet is being released in stages. The core experience is the priority; more reactions, integrations and refinements will arrive as the app develops.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">🐾</span><span>DeskPet</span></a>
+      <p>A little company for your long workdays.</p>
+      <a class="back-top" href="#top">BACK TO TOP ↑</a>
+    </div>
+    <div class="container footer-bottom"><span>Made with a little love and a lot of paws.</span><span>© <span id="footer-year">2026</span> DeskPet <i>·</i> Early access</span></div>
+  </footer>
+</body>
+</html>
