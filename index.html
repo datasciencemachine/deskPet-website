@@ -37,6 +37,7 @@
         <a href="#meet">Meet your pet</a>
         <a href="#play">How to play</a>
         <a href="#setup">Getting started</a>
+        <a href="#macos-guide">macOS guide</a>
         <a href="#faq">FAQ</a>
         <a class="nav-cta" href="#download">Get DeskPet <span aria-hidden="true">↗</span></a>
       </nav>
@@ -98,7 +99,7 @@
             <div class="hero-pet-overlay">
               <div class="pet-card-bubble">You’ve got this! <span>♡</span></div>
               <div class="hero-cat-media media-slot" data-asset-slot>
-                <img src="assets/gifs/hero.gif" alt="DeskPet cat peeking onto a desktop screen and waving hello" data-asset-image>
+                <img src="assets/webp/hero.webp" alt="DeskPet cat peeking onto a desktop screen and waving hello" data-asset-image>
                 <div class="cat-fallback hero-cat-fallback" aria-hidden="true">
                   <svg viewBox="0 0 250 230">
                     <ellipse cx="125" cy="210" rx="78" ry="12" fill="#28233c" opacity=".10"/>
@@ -141,8 +142,8 @@
           <div class="showcase-stage" id="showcase-stage">
             <img
               class="showcase-layer is-active"
-              src="assets/gifs/reactions/blinkingMov.gif"
-              alt="DeskPet cat sitting quietly and blinking"
+              src="assets/webp/reactions/coding.webp"
+              alt="DeskPet cat typing along on a tiny keyboard"
               decoding="async"
               data-showcase-layer="0"
             >
@@ -161,7 +162,7 @@
             </div>
           </div>
           <div class="showcase-caption-wrap" id="showcase-caption-wrap" aria-live="off">
-            <p class="showcase-caption is-active" data-showcase-caption="0">Keeping you quiet company while the day begins.</p>
+            <p class="showcase-caption is-active" data-showcase-caption="0">Typing along while you’re heads down in code.</p>
             <p class="showcase-caption" aria-hidden="true" data-showcase-caption="1"></p>
           </div>
         </div>
@@ -180,37 +181,106 @@
         </div>
 
         <div class="play-grid">
-          <article class="play-card play-card-peach">
-            <div class="play-card-top"><span class="play-number">01</span><span class="play-card-icon">♡</span></div>
-            <div class="play-copy"><h3>Give it a pet</h3><p>Move over your cat and stroke it gently. A little affection goes a long way.</p></div>
-            <div class="play-demo media-slot" data-asset-slot>
-              <img src="assets/gifs/actions/pet.gif" alt="Petting the DeskPet cat" data-asset-image>
-              <div class="cat-fallback simple-fallback" aria-hidden="true"><span class="hand-doodle">✋</span><span>🐱</span><span class="heart-doodle">♡</span></div>
+          <article class="play-card play-card-peach" data-play-card>
+            <div class="play-card-inner">
+              <div class="play-card-front">
+                <div class="play-card-top"><span class="play-number">01</span><span class="play-card-icon" aria-hidden="true">♡</span></div>
+                <div class="play-copy"><h3>Give it a pet</h3><p>Move over your cat and stroke it gently. A little affection goes a long way.</p></div>
+                <div class="play-demo media-slot" data-asset-slot>
+                  <img src="assets/webp/actions/pet.webp" alt="Petting the DeskPet cat" loading="lazy" decoding="async" data-asset-image>
+                  <div class="cat-fallback simple-fallback" aria-hidden="true"><span class="hand-doodle">✋</span><span>🐱</span><span class="heart-doodle">♡</span></div>
+                </div>
+                <button type="button" class="card-foot card-flip-btn" aria-expanded="false" aria-label="Show macOS and Windows instructions for Give it a pet">
+                  <span>HOW TO · MAC &amp; WIN</span><span class="flip-glyph" aria-hidden="true">↻</span>
+                </button>
+              </div>
+              <div class="play-card-back" aria-hidden="true">
+                <div class="play-card-top"><span class="play-number">01 · HOW TO</span><span class="play-card-icon" aria-hidden="true">♡</span></div>
+                <h3 class="play-back-title">Give it a pet</h3>
+                <div class="play-os-list">
+                  <div class="play-os-item" data-os-group="mac">
+                    <div class="play-os-head"><span class="play-os-symbol" aria-hidden="true">⌘</span><span>macOS</span><span class="play-os-you">YOUR OS</span></div>
+                    <p>Hover your pointer over the cat with your mouse or trackpad and glide gently back and forth to stroke it — no click needed.</p>
+                  </div>
+                  <div class="play-os-item" data-os-group="win">
+                    <div class="play-os-head"><span class="play-os-symbol win-sym" aria-hidden="true">⊞</span><span>Windows</span><span class="play-os-you">YOUR OS</span></div>
+                    <p>Hover your cursor over the cat with your mouse or touchpad and move gently back and forth to stroke it — no click needed.</p>
+                  </div>
+                </div>
+                <button type="button" class="card-foot card-flip-btn card-flip-back" aria-label="Flip back to Give it a pet preview">
+                  <span>BACK TO PREVIEW</span><span class="flip-glyph" aria-hidden="true">↩</span>
+                </button>
+              </div>
             </div>
-            <div class="card-foot"><span>MOVE &amp; STROKE</span><span>↗</span></div>
           </article>
 
-          <article class="play-card play-card-yellow">
-            <div class="play-card-top"><span class="play-number">02</span><span class="play-card-icon">↗</span></div>
-            <div class="play-copy"><h3>Move it around</h3><p>Click, hold and drag your companion anywhere on your screen. It remembers where you leave it.</p></div>
-            <div class="play-demo media-slot" data-asset-slot>
-              <img src="assets/gifs/actions/drag.gif" alt="Dragging the DeskPet cat around the screen" data-asset-image>
-              <div class="cat-fallback simple-fallback drag-fallback" aria-hidden="true"><span>🐱</span><i class="drag-trail"></i><span class="drag-cursor">↖</span></div>
+          <article class="play-card play-card-yellow" data-play-card>
+            <div class="play-card-inner">
+              <div class="play-card-front">
+                <div class="play-card-top"><span class="play-number">02</span><span class="play-card-icon" aria-hidden="true">↗</span></div>
+                <div class="play-copy"><h3>Move it around</h3><p>Click, hold and drag your companion anywhere on your screen. It remembers where you leave it.</p></div>
+                <div class="play-demo media-slot" data-asset-slot>
+                  <img src="assets/webp/actions/drag.webp" alt="Dragging the DeskPet cat around the screen" loading="lazy" decoding="async" data-asset-image>
+                  <div class="cat-fallback simple-fallback drag-fallback" aria-hidden="true"><span>🐱</span><i class="drag-trail"></i><span class="drag-cursor">↖</span></div>
+                </div>
+                <button type="button" class="card-foot card-flip-btn" aria-expanded="false" aria-label="Show macOS and Windows instructions for Move it around">
+                  <span>HOW TO · MAC &amp; WIN</span><span class="flip-glyph" aria-hidden="true">↻</span>
+                </button>
+              </div>
+              <div class="play-card-back" aria-hidden="true">
+                <div class="play-card-top"><span class="play-number">02 · HOW TO</span><span class="play-card-icon" aria-hidden="true">↗</span></div>
+                <h3 class="play-back-title">Move it around</h3>
+                <div class="play-os-list">
+                  <div class="play-os-item" data-os-group="mac">
+                    <div class="play-os-head"><span class="play-os-symbol" aria-hidden="true">⌘</span><span>macOS</span><span class="play-os-you">YOUR OS</span></div>
+                    <p>Click (or press on your trackpad) and hold the cat, drag it anywhere on your desktop, and release. DeskPet remembers where you leave it.</p>
+                  </div>
+                  <div class="play-os-item" data-os-group="win">
+                    <div class="play-os-head"><span class="play-os-symbol win-sym" aria-hidden="true">⊞</span><span>Windows</span><span class="play-os-you">YOUR OS</span></div>
+                    <p>Left-click (or press on your touchpad) and hold the cat, drag it anywhere on your desktop, and release. DeskPet remembers where you leave it.</p>
+                  </div>
+                </div>
+                <button type="button" class="card-foot card-flip-btn card-flip-back" aria-label="Flip back to Move it around preview">
+                  <span>BACK TO PREVIEW</span><span class="flip-glyph" aria-hidden="true">↩</span>
+                </button>
+              </div>
             </div>
-            <div class="card-foot"><span>CLICK &amp; DRAG</span><span>↗</span></div>
           </article>
 
-          <article class="play-card play-card-blue">
-            <div class="play-card-top"><span class="play-number">03</span><span class="play-card-icon">⌁</span></div>
-            <div class="play-copy"><h3>Play a little fetch</h3><p>Toss a ball, watch your cat chase it, and enjoy the tiny victory dance.</p></div>
-            <div class="play-demo media-slot" data-asset-slot>
-              <img src="assets/gifs/actions/fetch.gif" alt="Playing fetch with the DeskPet cat" data-asset-image>
-              <div class="cat-fallback simple-fallback fetch-fallback" aria-hidden="true"><span>🐱</span><span class="yarn-ball"></span><i class="fetch-dash">〰</i></div>
+          <article class="play-card play-card-blue" data-play-card>
+            <div class="play-card-inner">
+              <div class="play-card-front">
+                <div class="play-card-top"><span class="play-number">03</span><span class="play-card-icon" aria-hidden="true">⌁</span></div>
+                <div class="play-copy"><h3>Play a little fetch</h3><p>Toss a ball, watch your cat chase it, and enjoy the tiny victory dance.</p></div>
+                <div class="play-demo media-slot" data-asset-slot>
+                  <img src="assets/webp/actions/fetch.webp" alt="Playing fetch with the DeskPet cat" loading="lazy" decoding="async" data-asset-image>
+                  <div class="cat-fallback simple-fallback fetch-fallback" aria-hidden="true"><span>🐱</span><span class="yarn-ball"></span><i class="fetch-dash">〰</i></div>
+                </div>
+                <button type="button" class="card-foot card-flip-btn" aria-expanded="false" aria-label="Show macOS and Windows instructions for Play a little fetch">
+                  <span>HOW TO · MAC &amp; WIN</span><span class="flip-glyph" aria-hidden="true">↻</span>
+                </button>
+              </div>
+              <div class="play-card-back" aria-hidden="true">
+                <div class="play-card-top"><span class="play-number">03 · HOW TO</span><span class="play-card-icon" aria-hidden="true">⌁</span></div>
+                <h3 class="play-back-title">Play a little fetch</h3>
+                <div class="play-os-list">
+                  <div class="play-os-item" data-os-group="mac">
+                    <div class="play-os-head"><span class="play-os-symbol" aria-hidden="true">⌘</span><span>macOS</span><span class="play-os-you">YOUR OS</span></div>
+                    <p>Hold <kbd>fn</kbd> + tap <kbd>Control</kbd> (or double-press &amp; hold <kbd>fn</kbd>) to summon the ball. Keep holding <kbd>fn</kbd>, move or flick to aim, and release <kbd>fn</kbd> to throw.</p>
+                  </div>
+                  <div class="play-os-item" data-os-group="win">
+                    <div class="play-os-head"><span class="play-os-symbol win-sym" aria-hidden="true">⊞</span><span>Windows</span><span class="play-os-you">YOUR OS</span></div>
+                    <p><span class="os-soon-pill">COMING SOON</span> Windows fetch shortcut is coming soon in an upcoming early-access update.</p>
+                  </div>
+                </div>
+                <button type="button" class="card-foot card-flip-btn card-flip-back" aria-label="Flip back to Play a little fetch preview">
+                  <span>BACK TO PREVIEW</span><span class="flip-glyph" aria-hidden="true">↩</span>
+                </button>
+              </div>
             </div>
-            <div class="card-foot"><span>THROW &amp; CHASE</span><span>↗</span></div>
           </article>
         </div>
-        <p class="play-footnote"><span>ⓘ</span><span><strong>macOS fetch:</strong> Hold <kbd>fn</kbd> and tap <kbd>Control</kbd> (or double-press and hold <kbd>fn</kbd>) to bring up the ball. Keep holding <kbd>fn</kbd>, move or flick the mouse to aim, then release <kbd>fn</kbd> to throw. <strong>Windows:</strong> shortcut coming soon.</span></p>
+        <p class="play-footnote"><span aria-hidden="true">↻</span><span>Click or tap any card to flip it and see how it works on <strong>macOS</strong> and <strong>Windows</strong>.</span></p>
       </div>
     </section>
 
@@ -231,12 +301,18 @@
               <div class="demo-editor-bar"><span></span><span></span><span></span><b>notes-for-today.txt</b></div>
               <div class="demo-editor-body">
                 <div class="line-numbers">01<br>02<br>03<br>04<br>05</div>
-                <div class="demo-text-lines"><span>Today, I want to...</span><span>finish the important thing</span><span>remember to take a break</span><span>maybe get a snack</span><span class="typing-line"><textarea id="demo-typing-box" aria-label="Try typing in the demo" rows="1" placeholder="type something here…"></textarea></span></div>
+                <div class="demo-text-lines"><span>Today, I want to...</span><span>finish the important thing</span><span>remember to take a break</span><span>maybe get a snack</span><span class="typing-line"><textarea id="demo-typing-box" aria-label="Try typing in the demo" rows="1" placeholder="type something here…"></textarea><span class="demo-auto-typing" id="demo-auto-typing" aria-hidden="true"></span></span></div>
               </div>
-              <div class="demo-cat" id="demo-cat" aria-hidden="true">🐈</div>
-              <span class="demo-callout" id="demo-callout">I'll give you some room!</span>
+              <div class="demo-cat media-slot" id="demo-cat" data-pos="rest" data-asset-slot aria-hidden="true">
+                <img id="demo-cat-img" src="assets/webp/reactions/blinking.webp" alt="" decoding="async" data-asset-image>
+                <div class="cat-fallback demo-cat-fallback">🐱</div>
+              </div>
+              <span class="demo-ghost-cursor" id="demo-ghost-cursor" aria-hidden="true">
+                <svg viewBox="0 0 18 22" width="15" height="18" fill="none"><path d="M2 2l13 8.2-5.7 1.5-2.6 5.8L2 2Z" fill="#3d3342" stroke="#fffdfa" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="demo-callout" id="demo-callout">Hanging out nearby…</span>
             </div>
-            <p class="demo-caption">A tiny website demo of the idea — the desktop app handles real screen avoidance.</p>
+            <p class="demo-caption">Watch it make room automatically — or hover and type above to try it yourself.</p>
           </div>
         </div>
       </div>
@@ -292,7 +368,7 @@
               <li><span class="step-index">03</span><div><h3>Allow the permissions you need</h3><p>Screen Recording is used for text avoidance. Accessibility is used for typing detection and the fetch shortcut. You can review these in System Settings → Privacy &amp; Security, then relaunch DeskPet.</p></div></li>
               <li><span class="step-index">04</span><div><h3>Say hello!</h3><p>Launch DeskPet. Your cat should appear on the desktop; use its menu bar icon to access controls.</p></div></li>
             </ol>
-            <div class="setup-tip"><span>✳</span><p>If macOS blocks an unsigned build, follow the release-specific installation note supplied with that build. Don't bypass a warning unless you trust the installer source.</p></div>
+            <div class="setup-tip"><span>✳</span><p>If macOS blocks an unsigned build, follow the release-specific installation note supplied with that build. Don't bypass a warning unless you trust the installer source. <a class="guide-inline-link" href="#macos-guide">See the full macOS Getting Started &amp; Setup Guide ↓</a></p></div>
           </div>
           <div class="setup-panel" id="panel-win" role="tabpanel" aria-labelledby="tab-win" data-os-panel="win" hidden>
             <ol class="setup-steps">
@@ -306,8 +382,229 @@
       </div>
     </section>
 
+    <!-- MACOS GETTING STARTED & SETUP GUIDE -->
+    <section class="section section-cream" id="macos-guide">
+      <div class="container">
+        <div class="section-intro intro-split">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> MACOS COMPANION HANDBOOK</span>
+            <h2>macOS Getting Started<br><span>&amp; Setup Guide.</span></h2>
+          </div>
+          <p>Everything about playing with your pet, granting smart avoidance permissions, and opting into companion extensions.</p>
+        </div>
+
+        <div class="macos-intro-banner">
+          <span class="macos-intro-icon" aria-hidden="true">✨</span>
+          <div>
+            <strong>How DeskPet lives on macOS</strong>
+            <p>DeskPet runs quietly as a <strong>macOS menu bar app</strong> — look for the <span class="menu-path">✨</span> icon in the top-right macOS menu bar. It intentionally has no Dock icon and never steals focus from the app you're working in.</p>
+          </div>
+        </div>
+
+        <div class="guide-shell">
+          <div class="guide-tabs" role="tablist" aria-label="macOS guide sections">
+            <button type="button" class="guide-tab is-active" id="guide-tab-interact" role="tab" aria-selected="true" aria-controls="guide-panel-interact" data-guide-tab="interact">
+              <span class="guide-tab-num">01</span><span>Interacting with Your Pet</span>
+            </button>
+            <button type="button" class="guide-tab" id="guide-tab-avoidance" role="tab" aria-selected="false" aria-controls="guide-panel-avoidance" data-guide-tab="avoidance" tabindex="-1">
+              <span class="guide-tab-num">02</span><span>Smart Avoidance &amp; macOS Permissions</span>
+            </button>
+            <button type="button" class="guide-tab" id="guide-tab-extensions" role="tab" aria-selected="false" aria-controls="guide-panel-extensions" data-guide-tab="extensions" tabindex="-1">
+              <span class="guide-tab-num">03</span><span>Companion Extensions Setup</span>
+            </button>
+          </div>
+
+          <!-- Group 1: Interacting with Your Pet -->
+          <div class="guide-panel" id="guide-panel-interact" role="tabpanel" aria-labelledby="guide-tab-interact" data-guide-panel="interact">
+            <div class="guide-grid-3">
+              <article class="guide-card">
+                <div class="guide-card-head">
+                  <span class="guide-card-num">01</span>
+                  <span class="perm-badge perm-none">No Permission Needed</span>
+                </div>
+                <h3>Playing Fetch (Throw the Ball)</h3>
+                <ol class="guide-step-list">
+                  <li>
+                    <strong>Pick up the ball (anywhere on your Mac):</strong>
+                    <ul>
+                      <li><strong>Recommended shortcut:</strong> Hold <kbd>fn</kbd> (Globe) and tap <kbd>Control ⌃</kbd> — a floating hand &amp; tennis ball (<code>🖐️🎾</code>) appears at your cursor. <em>(Using <kbd>fn</kbd> + <kbd>Control ⌃</kbd> prevents macOS's Emoji picker from popping up and works globally without needing Accessibility permission.)</em></li>
+                      <li><strong>Alternative shortcut:</strong> Double-press and hold <kbd>fn</kbd> quickly (within ~0.45s).</li>
+                    </ul>
+                  </li>
+                  <li><strong>Aim &amp; flick:</strong> While keeping <kbd>fn</kbd> held down, flick your mouse or trackpad in the direction you want to throw the ball.</li>
+                  <li><strong>Release to throw:</strong> Release <kbd>fn</kbd> to launch the ball. Your cat will leap across the screen, catch it mid-air, land, briefly hold it, and drop it to roll away — all without taking focus away from your active window.</li>
+                </ol>
+              </article>
+
+              <article class="guide-card">
+                <div class="guide-card-head">
+                  <span class="guide-card-num">02</span>
+                  <span class="perm-badge perm-none">No Permission Needed</span>
+                </div>
+                <h3>Dragging &amp; Repositioning the Pet</h3>
+                <ol class="guide-step-list">
+                  <li>Hover over your pet — your cursor changes to an open hand.</li>
+                  <li><strong>Click and hold</strong> to pick the cat up (cursor becomes a closed hand and the cat plays its picked-up / carried animation).</li>
+                  <li>Drag the cat anywhere on your display and <strong>release</strong> to set it down gently (plays its put-down animation).</li>
+                </ol>
+                <div class="guide-callout">
+                  <strong>Good to know:</strong> After you place the cat manually, automatic screen-avoidance pauses briefly (~8–12 seconds) so it stays where you put it.
+                </div>
+              </article>
+
+              <article class="guide-card">
+                <div class="guide-card-head">
+                  <span class="guide-card-num">03</span>
+                  <span class="perm-badge perm-none">No Permission Needed</span>
+                </div>
+                <h3>Petting the Pet</h3>
+                <ol class="guide-step-list">
+                  <li>Move your cursor directly onto your pet (no clicking needed — you'll see the open-hand cursor).</li>
+                  <li><strong>Gently stroke the cursor back and forth</strong> over the cat in a smooth motion.</li>
+                  <li>Your cat immediately purrs and plays its happy <strong>petted</strong> reaction without stealing focus from your current app.</li>
+                </ol>
+                <div class="guide-callout">
+                  <strong>Tip:</strong> If you have <strong>Dodge Mouse Cursor</strong> enabled and the cat slides away before you can pet it, you can toggle <strong>Dodge Mouse Cursor</strong> off anytime from the <span class="menu-path">✨</span> menu bar icon.
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Group 2: Smart Avoidance & macOS Permissions -->
+          <div class="guide-panel" id="guide-panel-avoidance" role="tabpanel" aria-labelledby="guide-tab-avoidance" data-guide-panel="avoidance" hidden>
+            <p class="guide-panel-lead">DeskPet can automatically slide along your screen edges so it never blocks what you're reading or typing. All three controls live directly under the <span class="menu-path">✨ DeskPet</span> menu bar icon:</p>
+            <div class="guide-grid-3">
+              <article class="guide-card">
+                <div class="guide-card-head">
+                  <span class="perm-badge perm-req">Screen Recording</span>
+                  <span class="privacy-badge">🔒 100% Local &amp; Private</span>
+                </div>
+                <h3>Avoid Covering Text</h3>
+                <p class="guide-desc"><strong>What it does:</strong> Periodically scans text regions near the pet using Apple's on-device ScreenCaptureKit + Vision OCR and slides the cat away from code, articles, and paragraphs.</p>
+                <ol class="guide-step-list">
+                  <li>Click the <span class="menu-path">✨ DeskPet</span> icon in the menu bar and toggle <span class="menu-path">Avoid Covering Text</span> ON — <strong>if it already has a checkmark, turn it OFF and back ON</strong>, which immediately triggers the macOS permission popup.</li>
+                  <li>When macOS prompts for permission, open <span class="menu-path">System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording</span>.</li>
+                  <li>Toggle <strong>DeskPet</strong> ON (enter your Mac password or Touch ID if prompted).</li>
+                  <li>If macOS asks, click <strong>Quit &amp; Reopen</strong> so the permission takes effect immediately.</li>
+                </ol>
+                <div class="guide-callout guide-callout-private">
+                  <strong>Privacy guarantee:</strong> Text detection runs 100% on-device in memory. Zero screenshots or text are ever saved, logged, or sent anywhere.
+                </div>
+              </article>
+
+              <article class="guide-card">
+                <div class="guide-card-head">
+                  <span class="perm-badge perm-req">Accessibility</span>
+                  <span class="privacy-badge">🔒 100% Local &amp; Private</span>
+                </div>
+                <h3>Avoid Typing Box &amp; Caret</h3>
+                <p class="guide-desc"><strong>What it does:</strong> Detects the active text box and cursor caret (including Electron apps like VS Code, Chrome, and Slack) so the cat moves out of the way before covering where you're typing.</p>
+                <ol class="guide-step-list">
+                  <li>Click the <span class="menu-path">✨ DeskPet</span> icon in the menu bar and click <span class="menu-path">⚠️ Grant Accessibility (For Typing Box Avoidance)</span> — or <strong>turn <span class="menu-path">Avoid Typing Box &amp; Caret</span> OFF and back ON</strong>, which also triggers the macOS permission popup.</li>
+                  <li>In the macOS prompt, open <span class="menu-path">System Settings → Privacy &amp; Security → Accessibility</span>.</li>
+                  <li>Toggle <strong>DeskPet</strong> ON.</li>
+                  <li>The warning button disappears automatically once granted.</li>
+                </ol>
+                <div class="guide-callout guide-callout-private">
+                  <strong>100% Local &amp; Private:</strong> Caret bounds are read strictly on your Mac via macOS Accessibility APIs — nothing is recorded or transmitted.
+                </div>
+              </article>
+
+              <article class="guide-card">
+                <div class="guide-card-head">
+                  <span class="perm-badge perm-none">No System Permission Needed</span>
+                </div>
+                <h3>Dodge Mouse Cursor</h3>
+                <p class="guide-desc"><strong>What it does:</strong> Gently slides the cat aside along screen edges when your cursor moves over it.</p>
+                <div class="guide-callout">
+                  <strong>How to toggle:</strong> Click <span class="menu-path">✨ DeskPet</span> in the menu bar → toggle <span class="menu-path">Dodge Mouse Cursor</span> ON or OFF anytime.
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Group 3: Companion Extensions Setup -->
+          <div class="guide-panel" id="guide-panel-extensions" role="tabpanel" aria-labelledby="guide-tab-extensions" data-guide-panel="extensions" hidden>
+            <p class="guide-panel-lead">DeskPet <strong>never</strong> installs browser or editor extensions silently — both integrations are 100% opt-in from <span class="menu-path">Menu Bar (✨) → Companion Extensions Setup</span> (or via <span class="menu-path">✨ Open Guided Setup Assistant…</span>).</p>
+            <div class="guide-grid-2">
+              <article class="guide-card">
+                <div class="guide-card-head">
+                  <span class="perm-badge perm-opt">Optional · Opt-In</span>
+                  <span class="privacy-badge">🔒 100% Local &amp; Private</span>
+                </div>
+                <h3>Visual Studio Code Companion Extension</h3>
+                <p class="guide-desc"><em>Enables coding error reactions (<code>tooManyErrors</code>) and celebration reactions on Git commits (<code>taskCompleted</code>).</em></p>
+                <ol class="guide-step-list">
+                  <li>Click <span class="menu-path">✨ DeskPet</span> in the menu bar → <span class="menu-path">Companion Extensions Setup</span> → <span class="menu-path">💻 Install VS Code Extension (With Permission)…</span>.</li>
+                  <li>Review the permission dialog and click <span class="menu-path">Allow &amp; Install</span>. DeskPet installs the lightweight local extension into <code>~/.vscode/extensions/deskpet.deskpet-vscode-companion-1.0.0</code>.</li>
+                  <li>Reload VS Code: press <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>P</kbd> (<kbd>⌘⇧P</kbd>), run <strong>Developer: Reload Window</strong> (or quit and reopen VS Code).</li>
+                  <li>Confirm the menu bar status under <strong>Companion Extensions Setup</strong> shows <span class="status-pill status-ok">🟢 VS Code Companion: Connected</span>.</li>
+                </ol>
+                <div class="guide-callout guide-callout-private">
+                  <strong>Privacy note:</strong> Sends only high-level local signals (file language on save, build/test exit status, error/warning counts, and Git commit checkpoints) over a local socket. Never reads your source code, file paths, or terminal commands.
+                </div>
+              </article>
+
+              <article class="guide-card">
+                <div class="guide-card-head">
+                  <span class="perm-badge perm-opt">Optional · Opt-In</span>
+                  <span class="privacy-badge">🔒 100% Local &amp; Private</span>
+                </div>
+                <h3>Google Chrome Companion Extension</h3>
+                <p class="guide-desc"><em>Enables website-aware reactions for Gmail/Outlook, GitHub/LeetCode, Google Meet, Recruiting, Job Hunting, and AI assistants.</em></p>
+                <ol class="guide-step-list">
+                  <li>Click <span class="menu-path">✨ DeskPet</span> in the menu bar → <span class="menu-path">Companion Extensions Setup</span> → <span class="menu-path">🌐 Set Up Chrome Extension (With Permission)…</span>.</li>
+                  <li>
+                    Click <span class="menu-path">Allow &amp; Open Chrome Setup</span> in the consent dialog. DeskPet automatically:
+                    <ul>
+                      <li>Registers the local Chrome Native Messaging bridge (<code>~/Library/Application Support/DeskPet/deskpet-chrome-host.py</code> and <code>~/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.deskpet.native_host.json</code>),</li>
+                      <li>Copies <code>chrome://extensions</code> to your clipboard,</li>
+                      <li>Reveals the <strong>ChromeExtension</strong> folder in Finder, and opens Google Chrome.</li>
+                    </ul>
+                  </li>
+                  <li>In Chrome, paste <code>chrome://extensions</code> into the address bar and press <kbd>Return</kbd>.</li>
+                  <li>Turn <strong>Developer mode</strong> ON (toggle in the top-right corner of Chrome).</li>
+                  <li>Click <strong>Load unpacked</strong> (top-left) and select the <strong>ChromeExtension</strong> folder that Finder revealed.</li>
+                  <li>Switch any tab in Chrome (or click the <strong>Reload <code>↻</code></strong> icon on <strong>DeskPet Browser Companion</strong>). Confirm DeskPet's menu bar shows <span class="status-pill status-ok">🟢 Chrome Companion: Connected</span>.</li>
+                </ol>
+
+                <div class="guide-bridge-box">
+                  <div class="guide-bridge-title">If Chrome shows <span class="status-pill status-warn">🟡 Bridge Ready</span> instead of <span class="status-pill status-ok">🟢 Connected</span>:</div>
+                  <ol class="guide-step-list">
+                    <li>Click <span class="menu-path">🔄 Auto-Detect &amp; Sync Chrome Extension ID</span> under <strong>Companion Extensions Setup</strong> (or use <span class="menu-path">🔑 Chrome: Set Custom Extension ID…</span> and paste the 32-character ID shown under DeskPet Browser Companion in <code>chrome://extensions</code>).</li>
+                    <li>Click <strong>Reload (<code>↻</code>)</strong> on the extension in <code>chrome://extensions</code> and switch a tab.</li>
+                  </ol>
+                </div>
+
+                <div class="guide-callout guide-callout-private">
+                  <strong>Privacy note:</strong> URL query parameters, fragments, and private chat/session IDs (e.g., ChatGPT <code>/c/&lt;id&gt;</code> or Claude <code>/chat/&lt;id&gt;</code>) are stripped locally before classification.
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Quick Troubleshooting / Uninstall Accordion -->
+        <div class="guide-trouble" id="macos-troubleshooting">
+          <div class="guide-trouble-head">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> QUICK TROUBLESHOOTING &amp; UNINSTALL</span>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>How do I cleanly uninstall or remove all extension files?<span class="faq-plus">+</span></summary>
+              <p>Go to <span class="menu-path">Menu Bar (✨) → Companion Extensions Setup → 🗑️ Uninstall &amp; Clean Up All Extension Files…</span> to remove all Chrome Native Messaging files and the VS Code extension folder in one click.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What if Screen Recording or Accessibility stops responding or I don't see the permission popup?<span class="faq-plus">+</span></summary>
+              <p>Turning either menu bar option (<span class="menu-path">Avoid Covering Text</span> or <span class="menu-path">Avoid Typing Box &amp; Caret</span>) <strong>OFF and back ON</strong> in the <span class="menu-path">✨ DeskPet</span> menu immediately triggers the macOS permission popup anytime permission is missing. After an app update or rebuild, you can also toggle <strong>DeskPet</strong> OFF and back ON in <span class="menu-path">System Settings → Privacy &amp; Security</span>, or click <span class="menu-path">⚠️ Grant Accessibility (For Typing Box Avoidance)</span> in the menu bar to refresh it.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- OPTIONAL INTEGRATIONS -->
-    <section class="section section-cream" id="integrations">
+    <section class="section section-lavender" id="integrations">
       <div class="container integration-container">
         <div class="section-intro intro-split">
           <div><span class="eyebrow"><span class="eyebrow-dot"></span> OPTIONAL EXTRAS</span><h2>Help your cat get to<br><span>know your workday.</span></h2></div>
@@ -317,12 +614,12 @@
           <article class="integration-card">
             <div class="integration-icon chrome-icon">◎</div>
             <div><span class="integration-label">BROWSER COMPANION</span><h3>Chrome</h3><p>Give your cat a little context about your browsing activity, from checking mail to taking a break.</p></div>
-            <span class="coming-soon">SETUP GUIDE COMING SOON</span>
+            <a class="coming-soon guide-jump-link" href="#macos-guide" data-open-guide-tab="extensions">SEE MACOS EXTENSION GUIDE ↑</a>
           </article>
           <article class="integration-card">
             <div class="integration-icon code-icon">&lt;/&gt;</div>
             <div><span class="integration-label">EDITOR COMPANION</span><h3>VS Code</h3><p>Let your cat follow along with coding sessions, builds and those satisfying little milestones.</p></div>
-            <span class="coming-soon">SETUP GUIDE COMING SOON</span>
+            <a class="coming-soon guide-jump-link" href="#macos-guide" data-open-guide-tab="extensions">SEE MACOS EXTENSION GUIDE ↑</a>
           </article>
         </div>
         <p class="integration-note">These integrations are optional and are not required to install or enjoy the core desktop pet.</p>

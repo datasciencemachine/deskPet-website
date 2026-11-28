@@ -14,26 +14,34 @@ Then open <http://localhost:8000>.
 
 Opening `index.html` directly with `file://` can cause browser restrictions for some assets. Use a local server for testing.
 
-## Add the real DeskPet GIFs
+## Add or update DeskPet animations
 
-The page looks presentable even before the original GIFs are added; illustrated fallbacks are shown automatically. Copy your current animation files into these paths (or update the paths in `index.html`):
+The page looks presentable even before animation files are added; illustrated fallbacks are shown automatically. The website serves Animated WebP files from `assets/webp/`:
 
 ```text
 assets/
-└── gifs/
-    ├── hero.gif
+├── gifs/                       # Optional source GIFs (hero.gif, actions/*, reactions/*)
+└── webp/
+    ├── hero.webp
     ├── reactions/
-    │   ├── coding.gif
-    │   ├── mailCheck.gif
-    │   ├── shortBreakReturn.gif
-    │   └── lateNightWork.gif
+    │   ├── blinking.webp
+    │   ├── coding.webp
+    │   ├── mailCheck.webp
+    │   └── ...
     └── actions/
-        ├── pet.gif
-        ├── drag.gif
-        └── fetch.gif
+        ├── avoid.webp
+        ├── pet.webp
+        ├── drag.webp
+        └── fetch.webp
 ```
 
-The GIFs are optional for the page to render. When present, they replace the illustrated fallbacks.
+To generate or refresh all Animated WebP files from `../gif_input` and `assets/gifs/` (with automatic background keying):
+
+```bash
+../.venv/bin/python scripts/convert_to_webp.py
+```
+
+The animations are optional for the page to render. When present, they replace the illustrated fallbacks.
 
 ## Publish installers
 

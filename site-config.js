@@ -25,60 +25,67 @@ window.DESKPET_CONFIG = {
     chrome: { available: false, url: "" },
     vscode: { available: false, url: "" }
   },
+  avoidanceDemo: {
+    idleSrc: "assets/webp/reactions/blinking.webp",
+    scootSrc: "assets/webp/actions/avoid.webp",
+    scootDurationMs: 1880,
+    scootFallbackSrc: "assets/webp/reactions/headTilt.webp",
+    settledSrc: "assets/webp/reactions/loafTuck.webp"
+  },
   showcaseCrossfadeMs: 380,
   /*
    * Companion showcase sequence.
    * Add, remove, or reorder moments by editing this array.
-   * - src: path to an existing transparent GIF
+   * - src: path to an existing transparent WebP or GIF animation
    * - alt: accessible description of the animation
    * - caption: optional short caption shown beneath the animation (omit or "" to hide)
    * - duration: how long (in ms) the animation plays before crossfading to the next
    */
   showcaseSequence: [
     {
-      src: "assets/gifs/reactions/blinkingMov.gif",
-      alt: "DeskPet cat sitting quietly and blinking",
-      caption: "Keeping you quiet company while the day begins.",
-      duration: 4800
-    },
-    {
-      src: "assets/gifs/reactions/coding.gif",
+      src: "assets/webp/reactions/coding.webp",
       alt: "DeskPet cat typing along on a tiny keyboard",
       caption: "Typing along while you’re heads down in code.",
-      duration: 5400
+      duration: 5020
     },
     {
-      src: "assets/gifs/reactions/mailCheck.gif",
+      src: "assets/webp/reactions/mailCheck.webp",
       alt: "DeskPet cat checking a stack of mail",
       caption: "Sorting through the inbox right beside you.",
-      duration: 6000
+      duration: 5200
     },
     {
-      src: "assets/gifs/reactions/stretchForward.gif",
+      src: "assets/webp/reactions/stretchForward.webp",
       alt: "DeskPet cat doing a big stretch",
       caption: "Pausing for a well-earned afternoon stretch.",
-      duration: 3940
+      duration: 4400
     },
     {
-      src: "assets/gifs/reactions/playinYarn.gif",
+      src: "assets/webp/reactions/blinking.webp",
+      alt: "DeskPet cat sitting quietly and blinking",
+      caption: "Keeping you quiet company between tasks.",
+      duration: 5900
+    },
+    {
+      src: "assets/webp/reactions/playinYarn.webp",
       alt: "DeskPet cat batting at a pink ball of yarn",
       caption: "Batting a ball of yarn between tasks.",
-      duration: 5040
+      duration: 3120
     },
     {
-      src: "assets/gifs/reactions/goingToSleep.gif",
+      src: "assets/webp/reactions/goingToSleep.webp",
       alt: "DeskPet cat getting sleepy and curling up",
       caption: "Getting sleepy as the workday winds down.",
       duration: 2300
     },
     {
-      src: "assets/gifs/reactions/sleeping.gif",
+      src: "assets/webp/reactions/sleeping.webp",
       alt: "DeskPet cat curled up sleeping peacefully",
       caption: "Curled up fast asleep for the night.",
       duration: 5450
     },
     {
-      src: "assets/gifs/reactions/wakingUp.gif",
+      src: "assets/webp/reactions/wakingUp.webp",
       alt: "DeskPet cat waking up refreshed",
       caption: "Waking up ready to do it all over again.",
       duration: 2300

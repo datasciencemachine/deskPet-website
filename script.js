@@ -71,49 +71,49 @@
   // Continuous companion animation showcase with preloading, crossfade, viewport pause, and reduced-motion support.
   const DEFAULT_SHOWCASE_SEQUENCE = [
     {
-      src: "assets/gifs/reactions/blinkingMov.gif",
-      alt: "DeskPet cat sitting quietly and blinking",
-      caption: "Keeping you quiet company while the day begins.",
-      duration: 4800
-    },
-    {
-      src: "assets/gifs/reactions/coding.gif",
+      src: "assets/webp/reactions/coding.webp",
       alt: "DeskPet cat typing along on a tiny keyboard",
       caption: "Typing along while you’re heads down in code.",
-      duration: 5400
+      duration: 5020
     },
     {
-      src: "assets/gifs/reactions/mailCheck.gif",
+      src: "assets/webp/reactions/mailCheck.webp",
       alt: "DeskPet cat checking a stack of mail",
       caption: "Sorting through the inbox right beside you.",
-      duration: 6000
+      duration: 5200
     },
     {
-      src: "assets/gifs/reactions/stretchForward.gif",
+      src: "assets/webp/reactions/stretchForward.webp",
       alt: "DeskPet cat doing a big stretch",
       caption: "Pausing for a well-earned afternoon stretch.",
-      duration: 3940
+      duration: 4400
     },
     {
-      src: "assets/gifs/reactions/playinYarn.gif",
+      src: "assets/webp/reactions/blinking.webp",
+      alt: "DeskPet cat sitting quietly and blinking",
+      caption: "Keeping you quiet company between tasks.",
+      duration: 5900
+    },
+    {
+      src: "assets/webp/reactions/playinYarn.webp",
       alt: "DeskPet cat batting at a pink ball of yarn",
       caption: "Batting a ball of yarn between tasks.",
-      duration: 5040
+      duration: 3120
     },
     {
-      src: "assets/gifs/reactions/goingToSleep.gif",
+      src: "assets/webp/reactions/goingToSleep.webp",
       alt: "DeskPet cat getting sleepy and curling up",
       caption: "Getting sleepy as the workday winds down.",
       duration: 2300
     },
     {
-      src: "assets/gifs/reactions/sleeping.gif",
+      src: "assets/webp/reactions/sleeping.webp",
       alt: "DeskPet cat curled up sleeping peacefully",
       caption: "Curled up fast asleep for the night.",
       duration: 5450
     },
     {
-      src: "assets/gifs/reactions/wakingUp.gif",
+      src: "assets/webp/reactions/wakingUp.webp",
       alt: "DeskPet cat waking up refreshed",
       caption: "Waking up ready to do it all over again.",
       duration: 2300
@@ -200,6 +200,14 @@
       });
     }
 
+    function inferAnimationMime(src) {
+      const clean = src.split(/[?#]/)[0].toLowerCase();
+      if (clean.endsWith(".webp")) return "image/webp";
+      if (clean.endsWith(".avif")) return "image/avif";
+      if (clean.endsWith(".png")) return "image/png";
+      return "image/gif";
+    }
+
     function preloadAnimation(src) {
       if (blobPromises.has(src)) return blobPromises.get(src);
 
@@ -210,12 +218,12 @@
             const response = await fetch(src);
             if (response.ok) {
               const rawBlob = await response.blob();
-              const gifBlob = rawBlob.type ? rawBlob : new Blob([rawBlob], { type: "image/gif" });
-              const tempUrl = URL.createObjectURL(gifBlob);
+              const animBlob = rawBlob.type ? rawBlob : new Blob([rawBlob], { type: inferAnimationMime(src) });
+              const tempUrl = URL.createObjectURL(animBlob);
               const ok = await verifyImageUrl(tempUrl);
               URL.revokeObjectURL(tempUrl);
               validSources.set(src, ok);
-              return ok ? gifBlob : null;
+              return ok ? animBlob : null;
             }
             validSources.set(src, false);
             return null;
@@ -286,7 +294,7 @@
         try {
           await imgEl.decode();
         } catch {
-          // If decode rejects on an animated GIF frame, fallback to naturalWidth check below.
+          // If decode rejects on an animated frame, fallback to naturalWidth check below.
         }
       }
 
@@ -481,7 +489,7 @@
 
   initCompanionShowcase();
 
-  // Any optional GIF slot falls back cleanly when the asset has not been added yet.
+  // Any optional animation slot falls back cleanly when the asset has not been added yet.
   document.querySelectorAll("[data-asset-image]").forEach((image) => {
     const slot = image.closest("[data-asset-slot]");
     if (!slot) return;
@@ -489,6 +497,52 @@
     image.addEventListener("error", showFallback);
     if (image.complete && image.naturalWidth === 0) showFallback();
     image.addEventListener("load", () => slot.classList.remove("is-fallback"));
+  });
+
+  // Play cards flip on click/tap or keyboard activation to show macOS & Windows instructions.
+  const playCards = [...document.querySelectorAll("[data-play-card]")];
+  function setCardFlipped(card, flipped, { moveFocus = false } = {}) {
+    const front = card.querySelector(".play-card-front");
+    const back = card.querySelector(".play-card-back");
+    const frontBtn = front && front.querySelector(".card-flip-btn");
+    const backBtn = back && back.querySelector(".card-flip-btn");
+    card.classList.toggle("is-flipped", flipped);
+    if (front) {
+      front.setAttribute("aria-hidden", String(flipped));
+      front.inert = flipped;
+    }
+    if (back) {
+      back.setAttribute("aria-hidden", String(!flipped));
+      back.inert = !flipped;
+    }
+    if (frontBtn) {
+      frontBtn.setAttribute("aria-expanded", String(flipped));
+    }
+    if (moveFocus) {
+      const targetBtn = flipped ? backBtn : frontBtn;
+      if (targetBtn) targetBtn.focus({ preventScroll: true });
+    } else {
+      const hiddenFace = flipped ? front : back;
+      if (hiddenFace && hiddenFace.contains(document.activeElement) && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+    }
+  }
+
+  playCards.forEach((card) => {
+    setCardFlipped(card, false);
+    card.addEventListener("click", (event) => {
+      const selection = window.getSelection ? String(window.getSelection()).trim() : "";
+      if (selection.length > 0) return;
+      const nextFlipped = !card.classList.contains("is-flipped");
+      setCardFlipped(card, nextFlipped, { moveFocus: event.detail === 0 });
+    });
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && card.classList.contains("is-flipped")) {
+        event.preventDefault();
+        setCardFlipped(card, false, { moveFocus: true });
+      }
+    });
   });
 
   // OS setup tabs.
@@ -516,24 +570,412 @@
     });
   });
 
-  // Small in-page typing demo. This is only a website demonstration, not the desktop app's detection engine.
-  const demoInput = document.getElementById("demo-typing-box");
-  const demoCat = document.getElementById("demo-cat");
-  const demoCallout = document.getElementById("demo-callout");
-  const demoStage = document.getElementById("demo-stage");
-  if (demoInput && demoCat && demoStage) {
-    const moveCat = (active) => {
-      demoStage.classList.toggle("is-typing", active);
-      demoCat.classList.toggle("is-away", active);
-      if (demoCallout) demoCallout.textContent = active ? "I'll give you some room!" : "I'll hang out over here.";
-    };
-    demoInput.addEventListener("focus", () => moveCat(true));
-    demoInput.addEventListener("input", () => moveCat(true));
-    demoInput.addEventListener("blur", () => moveCat(false));
+  // macOS Getting Started & Setup Guide tabs.
+  const guideTabs = [...document.querySelectorAll("[data-guide-tab]")];
+  const guidePanels = [...document.querySelectorAll("[data-guide-panel]")];
+  function activateGuideTab(targetGroup) {
+    if (!targetGroup || guideTabs.length === 0) return;
+    guideTabs.forEach((tab) => {
+      const active = tab.dataset.guideTab === targetGroup;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+    guidePanels.forEach((panel) => {
+      panel.hidden = panel.dataset.guidePanel !== targetGroup;
+    });
   }
 
+  guideTabs.forEach((tab) => {
+    tab.addEventListener("click", () => activateGuideTab(tab.dataset.guideTab));
+    tab.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const currentIndex = guideTabs.indexOf(tab);
+      const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? guideTabs.length - 1 : (currentIndex + (event.key === "ArrowRight" ? 1 : -1) + guideTabs.length) % guideTabs.length;
+      guideTabs[nextIndex].focus();
+      guideTabs[nextIndex].click();
+    });
+  });
+
+  document.querySelectorAll("[data-open-guide-tab]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      activateGuideTab(trigger.dataset.openGuideTab);
+    });
+  });
+
+  // Interactive + auto-looping avoidance demo showcasing typing, text, and cursor dodge.
+  function initAvoidanceDemo() {
+    const demoInput = document.getElementById("demo-typing-box");
+    const demoAutoTyping = document.getElementById("demo-auto-typing");
+    const demoCat = document.getElementById("demo-cat");
+    const demoCatImg = document.getElementById("demo-cat-img");
+    const demoCallout = document.getElementById("demo-callout");
+    const demoStage = document.getElementById("demo-stage");
+    const ghostCursor = document.getElementById("demo-ghost-cursor");
+    if (!demoInput || !demoCat || !demoCatImg || !demoStage) return;
+
+    const demoCfg = config.avoidanceDemo || {};
+    const idleSrc = demoCfg.idleSrc || "assets/webp/reactions/blinking.webp";
+    const scootSrc = demoCfg.scootSrc || "assets/webp/actions/avoid.webp";
+    const scootDurationMs = Number(demoCfg.scootDurationMs) > 300 ? Number(demoCfg.scootDurationMs) : 1880;
+    const scootFallbackSrc = demoCfg.scootFallbackSrc || "assets/webp/reactions/headTilt.webp";
+    const settledSrc = demoCfg.settledSrc || "assets/webp/reactions/loafTuck.webp";
+
+    let activeScootSrc = scootFallbackSrc;
+    let scootBlob = null;
+    let activeScootObjectUrl = null;
+    let currentPos = demoCat.dataset.pos || "rest";
+    let currentMode = "rest";
+    let hopClassTimer = null;
+    let scootSwapTimer = null;
+    let returnTimer = null;
+    let resumeAutoTimer = null;
+    let autoTimers = [];
+    let autoStep = 0;
+    let isAutoRunning = false;
+    let isStageVisible = !("IntersectionObserver" in window);
+
+    function preloadImg(src) {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+    }
+
+    function revokeScootUrl() {
+      if (activeScootObjectUrl) {
+        URL.revokeObjectURL(activeScootObjectUrl);
+        activeScootObjectUrl = null;
+      }
+    }
+
+    async function resolveScootAsset() {
+      preloadImg(idleSrc);
+      preloadImg(scootFallbackSrc);
+      preloadImg(settledSrc);
+      if (!scootSrc || scootSrc === scootFallbackSrc) return;
+
+      const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+      if (isHttp && typeof fetch === "function") {
+        try {
+          const resp = await fetch(scootSrc);
+          if (resp.ok) {
+            const rawBlob = await resp.blob();
+            const clean = scootSrc.split(/[?#]/)[0].toLowerCase();
+            const fallbackType = clean.endsWith(".gif") ? "image/gif" : "image/webp";
+            scootBlob = rawBlob.type ? rawBlob : new Blob([rawBlob], { type: fallbackType });
+            activeScootSrc = scootSrc;
+          }
+          return;
+        } catch {
+          // Fall through to silent Image probe below.
+        }
+      }
+
+      const probe = new Image();
+      probe.decoding = "async";
+      probe.onload = () => {
+        if (probe.naturalWidth > 0) {
+          activeScootSrc = scootSrc;
+        }
+      };
+      probe.src = scootSrc;
+    }
+
+    resolveScootAsset();
+
+    function scheduleAuto(fn, delay) {
+      const id = window.setTimeout(fn, delay);
+      autoTimers.push(id);
+      return id;
+    }
+
+    function clearAutoTimers() {
+      autoTimers.forEach((id) => window.clearTimeout(id));
+      autoTimers = [];
+    }
+
+    function stopAutoLoop() {
+      isAutoRunning = false;
+      clearAutoTimers();
+      demoStage.classList.remove("is-auto-typing");
+      if (demoAutoTyping) demoAutoTyping.textContent = "";
+      if (ghostCursor) {
+        ghostCursor.classList.remove("is-visible", "is-approaching");
+      }
+    }
+
+    function clearReturnAndResume() {
+      if (returnTimer !== null) {
+        window.clearTimeout(returnTimer);
+        returnTimer = null;
+      }
+      if (resumeAutoTimer !== null) {
+        window.clearTimeout(resumeAutoTimer);
+        resumeAutoTimer = null;
+      }
+    }
+
+    function setCatSrc(nextSrc) {
+      revokeScootUrl();
+      if (demoCatImg.getAttribute("src") !== nextSrc) {
+        demoCatImg.src = nextSrc;
+      }
+    }
+
+    function setScootCatSrc() {
+      if (scootBlob) {
+        const previousUrl = activeScootObjectUrl;
+        const freshUrl = URL.createObjectURL(scootBlob);
+        activeScootObjectUrl = freshUrl;
+        demoCatImg.src = freshUrl;
+        if (previousUrl) URL.revokeObjectURL(previousUrl);
+      } else {
+        setCatSrc(activeScootSrc);
+      }
+    }
+
+    function transitionCat(nextPos, calloutText, mode) {
+      const moved = nextPos !== currentPos || mode !== currentMode;
+      currentPos = nextPos;
+      currentMode = mode;
+      demoCat.dataset.pos = nextPos;
+      if (demoCallout && calloutText) {
+        demoCallout.textContent = calloutText;
+      }
+
+      if (mode === "rest") {
+        if (hopClassTimer !== null) {
+          window.clearTimeout(hopClassTimer);
+          hopClassTimer = null;
+        }
+        if (scootSwapTimer !== null) {
+          window.clearTimeout(scootSwapTimer);
+          scootSwapTimer = null;
+        }
+        demoCat.classList.remove("is-scooting");
+        setCatSrc(idleSrc);
+        return;
+      }
+
+      if (prefersReducedMotion) {
+        demoCat.classList.remove("is-scooting");
+        setCatSrc(settledSrc);
+        return;
+      }
+
+      if (moved) {
+        if (hopClassTimer !== null) {
+          window.clearTimeout(hopClassTimer);
+        }
+        if (scootSwapTimer !== null) {
+          window.clearTimeout(scootSwapTimer);
+        }
+        demoCat.classList.add("is-scooting");
+        setScootCatSrc();
+        hopClassTimer = window.setTimeout(() => {
+          hopClassTimer = null;
+          demoCat.classList.remove("is-scooting");
+        }, 620);
+        scootSwapTimer = window.setTimeout(() => {
+          scootSwapTimer = null;
+          if (currentMode === "dodge") {
+            setCatSrc(settledSrc);
+          }
+        }, scootDurationMs);
+      } else if (scootSwapTimer === null) {
+        setCatSrc(settledSrc);
+      }
+    }
+
+    function isUserEditing() {
+      return document.activeElement === demoInput || demoInput.value.trim().length > 0;
+    }
+
+    function scheduleReturnAndAuto() {
+      clearReturnAndResume();
+      if (isUserEditing()) return;
+
+      returnTimer = window.setTimeout(() => {
+        returnTimer = null;
+        if (!isUserEditing()) {
+          demoStage.classList.remove("is-typing-active");
+          transitionCat("rest", "Hanging out nearby…", "rest");
+        }
+      }, 950);
+
+      resumeAutoTimer = window.setTimeout(() => {
+        resumeAutoTimer = null;
+        startAutoLoop();
+      }, 2800);
+    }
+
+    function runTypingStory() {
+      if (!isAutoRunning) return;
+      transitionCat("rest", "Hanging out nearby…", "rest");
+
+      const sampleText = "ship the early-access build ✨";
+      scheduleAuto(() => {
+        if (!isAutoRunning || isUserEditing()) return;
+        demoStage.classList.add("is-auto-typing", "is-typing-active");
+        if (demoAutoTyping) demoAutoTyping.textContent = "";
+
+        for (let i = 1; i <= sampleText.length; i += 1) {
+          scheduleAuto(() => {
+            if (!isAutoRunning || isUserEditing()) return;
+            if (demoAutoTyping) demoAutoTyping.textContent = sampleText.slice(0, i);
+            if (i === 11) {
+              transitionCat("away-top", "Making room for your typing!", "dodge");
+            }
+          }, i * 55);
+        }
+
+        const doneDelay = sampleText.length * 55 + 1900;
+        scheduleAuto(() => {
+          if (!isAutoRunning) return;
+          demoStage.classList.remove("is-auto-typing", "is-typing-active");
+          if (demoAutoTyping) demoAutoTyping.textContent = "";
+          transitionCat("rest", "Hanging out nearby…", "rest");
+          scheduleAuto(() => {
+            if (!isAutoRunning) return;
+            autoStep = 1;
+            runNextStory();
+          }, 900);
+        }, doneDelay);
+      }, 1700);
+    }
+
+    function runCursorStory() {
+      if (!isAutoRunning) return;
+      transitionCat("rest", "Hanging out nearby…", "rest");
+
+      scheduleAuto(() => {
+        if (!isAutoRunning || isUserEditing()) return;
+        if (ghostCursor) {
+          ghostCursor.classList.remove("is-approaching");
+          ghostCursor.classList.add("is-visible");
+        }
+
+        scheduleAuto(() => {
+          if (!isAutoRunning || isUserEditing()) return;
+          if (ghostCursor) ghostCursor.classList.add("is-approaching");
+
+          scheduleAuto(() => {
+            if (!isAutoRunning || isUserEditing()) return;
+            transitionCat("away-top", "Out of your cursor's way!", "dodge");
+
+            scheduleAuto(() => {
+              if (!isAutoRunning) return;
+              if (ghostCursor) ghostCursor.classList.remove("is-visible", "is-approaching");
+              transitionCat("rest", "Hanging out nearby…", "rest");
+
+              scheduleAuto(() => {
+                if (!isAutoRunning) return;
+                autoStep = 0;
+                runNextStory();
+              }, 900);
+            }, 2400);
+          }, 480);
+        }, 120);
+      }, 1700);
+    }
+
+    function runNextStory() {
+      if (!isAutoRunning) return;
+      if (autoStep % 2 === 0) {
+        runTypingStory();
+      } else {
+        runCursorStory();
+      }
+    }
+
+    function startAutoLoop() {
+      if (isAutoRunning || prefersReducedMotion || !isStageVisible || document.hidden || isUserEditing()) {
+        return;
+      }
+      isAutoRunning = true;
+      runNextStory();
+    }
+
+    // Real typing interaction always takes immediate priority.
+    const handleTypingActive = () => {
+      clearReturnAndResume();
+      stopAutoLoop();
+      demoStage.classList.add("is-typing-active");
+      transitionCat("away-top", "I'll give you some room!", "dodge");
+    };
+
+    demoInput.addEventListener("focus", handleTypingActive);
+    demoInput.addEventListener("input", handleTypingActive);
+    demoInput.addEventListener("blur", () => {
+      if (demoInput.value.trim().length > 0) {
+        demoStage.classList.add("is-typing-active");
+        transitionCat("away-top", "I'll keep out of your notes!", "dodge");
+      } else {
+        scheduleReturnAndAuto();
+      }
+    });
+
+    // Real pointer proximity dodge inside #demo-stage.
+    demoStage.addEventListener("pointermove", (event) => {
+      if (event.pointerType && event.pointerType !== "mouse") return;
+      const catRect = demoCat.getBoundingClientRect();
+      const catCx = catRect.left + catRect.width / 2;
+      const catCy = catRect.top + catRect.height / 2;
+      const dist = Math.hypot(event.clientX - catCx, event.clientY - catCy);
+
+      if (dist < 88) {
+        clearReturnAndResume();
+        stopAutoLoop();
+        const stageRect = demoStage.getBoundingClientRect();
+        const relY = event.clientY - stageRect.top;
+        let targetSlot = "away-top";
+        if (!isUserEditing() && relY <= stageRect.height / 2) {
+          const topSlotDist = Math.hypot(event.clientX - (stageRect.right - 64), event.clientY - (stageRect.bottom - 160));
+          const botSlotDist = Math.hypot(event.clientX - (stageRect.right - 62), event.clientY - (stageRect.bottom - 60));
+          targetSlot = botSlotDist > topSlotDist ? "away-bottom" : "away-top";
+        }
+        transitionCat(targetSlot, "Scooting out of your cursor's way!", "dodge");
+      }
+    });
+
+    demoStage.addEventListener("pointerleave", () => {
+      if (!isUserEditing()) {
+        scheduleReturnAndAuto();
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      const demoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          isStageVisible = entry.isIntersecting;
+          if (isStageVisible) {
+            startAutoLoop();
+          } else {
+            stopAutoLoop();
+          }
+        });
+      }, { threshold: 0.25 });
+      demoObserver.observe(demoStage);
+    } else {
+      startAutoLoop();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stopAutoLoop();
+      } else {
+        startAutoLoop();
+      }
+    });
+
+    window.addEventListener("pagehide", revokeScootUrl);
+  }
+
+  initAvoidanceDemo();
+
   // Gentle reveal as sections enter the viewport.
-  const revealItems = document.querySelectorAll(".section-intro, .companion-showcase, .play-card, .avoidance-panel, .download-card, .setup-card, .integration-card, .faq-item");
+  const revealItems = document.querySelectorAll(".section-intro, .companion-showcase, .play-card, .avoidance-panel, .download-card, .setup-card, .macos-intro-banner, .guide-shell, .integration-card, .faq-item");
   if ("IntersectionObserver" in window && !prefersReducedMotion) {
     const observer = new IntersectionObserver((entries, activeObserver) => {
       entries.forEach((entry) => {
