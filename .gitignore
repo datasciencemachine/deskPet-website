@@ -2,3 +2,11 @@
 __pycache__/
 *.py[cod]
 .venv/
+
+# Compiled installers are distributed via GitHub Releases, never committed to Git
+*.dmg
+*.exe
+*.msi
+*.pkg
+downloads/*
+!downloads/.gitkeep

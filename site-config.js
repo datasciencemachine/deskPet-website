@@ -1,23 +1,26 @@
 /*
  * DeskPet website configuration
  *
- * When installers are ready:
- * 1. Copy them into the /downloads folder.
- * 2. Set available: true for the matching platform below.
- * 3. Update the version and minimum OS requirements if needed.
+ * Installers are distributed via GitHub Releases (not hosted on Cloudflare Pages):
+ * - macOS:   https://github.com/datasciencemachine/deskPet-website/releases/latest/download/DeskPet.dmg
+ * - Windows: https://github.com/datasciencemachine/deskPet-website/releases/latest/download/DeskPet-Setup.exe
+ *
+ * Publishing a new GitHub Release with the same asset filenames automatically
+ * updates the live download links without requiring website code changes.
+ * Update `version` below only if you want to change the displayed version label.
  */
 window.DESKPET_CONFIG = {
   version: "0.1.0",
   builds: {
     mac: {
-      available: false,
-      url: "downloads/DeskPet-mac.dmg",
+      available: true,
+      url: "https://github.com/datasciencemachine/deskPet-website/releases/latest/download/DeskPet.dmg",
       label: "macOS 14+ · Apple Silicon & Intel"
     },
     win: {
-      available: false,
-      url: "downloads/DeskPet-windows.exe",
-      label: "Windows 10 / 11"
+      available: true,
+      url: "https://github.com/datasciencemachine/deskPet-website/releases/latest/download/DeskPet-Setup.exe",
+      label: "Windows 10 / 11 (64-bit)"
     }
   },
   feedbackUrl: "",

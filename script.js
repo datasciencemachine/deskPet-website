@@ -22,7 +22,12 @@
       link.removeAttribute("aria-disabled");
       link.classList.remove("is-unavailable");
       if (label) label.textContent = platform === "mac" ? "Download for macOS" : "Download for Windows";
-      link.setAttribute("download", "");
+      if (/^https?:\/\//i.test(build.url)) {
+        link.removeAttribute("download");
+        link.setAttribute("rel", "noopener noreferrer");
+      } else {
+        link.setAttribute("download", "");
+      }
       const status = document.querySelector(`[data-download-status="${platform}"]`);
       if (status) status.textContent = "Ready to download · " + (build.label || "Installer available");
     } else {
@@ -547,19 +552,21 @@
 
   // OS setup tabs.
   const setupTabs = [...document.querySelectorAll("[data-os-tab]")];
-  setupTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const platform = tab.dataset.osTab;
-      setupTabs.forEach((other) => {
-        const active = other.dataset.osTab === platform;
-        other.classList.toggle("is-active", active);
-        other.setAttribute("aria-selected", String(active));
-        other.tabIndex = active ? 0 : -1;
-      });
-      document.querySelectorAll("[data-os-panel]").forEach((panel) => {
-        panel.hidden = panel.dataset.osPanel !== platform;
-      });
+  function activateSetupOs(platform) {
+    if (!platform || setupTabs.length === 0) return;
+    setupTabs.forEach((other) => {
+      const active = other.dataset.osTab === platform;
+      other.classList.toggle("is-active", active);
+      other.setAttribute("aria-selected", String(active));
+      other.tabIndex = active ? 0 : -1;
     });
+    document.querySelectorAll("[data-os-panel]").forEach((panel) => {
+      panel.hidden = panel.dataset.osPanel !== platform;
+    });
+  }
+
+  setupTabs.forEach((tab) => {
+    tab.addEventListener("click", () => activateSetupOs(tab.dataset.osTab));
     tab.addEventListener("keydown", (event) => {
       if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
       event.preventDefault();
@@ -570,37 +577,125 @@
     });
   });
 
-  // macOS Getting Started & Setup Guide tabs.
-  const guideTabs = [...document.querySelectorAll("[data-guide-tab]")];
-  const guidePanels = [...document.querySelectorAll("[data-guide-panel]")];
-  function activateGuideTab(targetGroup) {
-    if (!targetGroup || guideTabs.length === 0) return;
-    guideTabs.forEach((tab) => {
-      const active = tab.dataset.guideTab === targetGroup;
-      tab.classList.toggle("is-active", active);
-      tab.setAttribute("aria-selected", String(active));
-      tab.tabIndex = active ? 0 : -1;
+  // Dual-OS Companion Handbook (macOS & Windows) + accessible sub-tabs + copyable code blocks.
+  const handbookOsButtons = [...document.querySelectorAll("[data-handbook-os]")];
+  const handbookViews = [...document.querySelectorAll("[data-handbook-view]")];
+
+  function activateHandbookOs(platform) {
+    if (!platform || handbookOsButtons.length === 0) return;
+    handbookOsButtons.forEach((btn) => {
+      const active = btn.dataset.handbookOs === platform;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
     });
-    guidePanels.forEach((panel) => {
-      panel.hidden = panel.dataset.guidePanel !== targetGroup;
+    handbookViews.forEach((view) => {
+      view.hidden = view.dataset.handbookView !== platform;
     });
   }
 
-  guideTabs.forEach((tab) => {
-    tab.addEventListener("click", () => activateGuideTab(tab.dataset.guideTab));
-    tab.addEventListener("keydown", (event) => {
-      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-      event.preventDefault();
-      const currentIndex = guideTabs.indexOf(tab);
-      const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? guideTabs.length - 1 : (currentIndex + (event.key === "ArrowRight" ? 1 : -1) + guideTabs.length) % guideTabs.length;
-      guideTabs[nextIndex].focus();
-      guideTabs[nextIndex].click();
+  handbookOsButtons.forEach((btn) => {
+    btn.addEventListener("click", () => activateHandbookOs(btn.dataset.handbookOs));
+  });
+
+  function wireTabGroup(tabSelector, tabAttr, panelSelector, panelAttr) {
+    const tabs = [...document.querySelectorAll(tabSelector)];
+    const panels = [...document.querySelectorAll(panelSelector)];
+    function activate(targetGroup) {
+      if (!targetGroup || tabs.length === 0) return;
+      tabs.forEach((tab) => {
+        const active = tab.getAttribute(tabAttr) === targetGroup;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.getAttribute(panelAttr) !== targetGroup;
+      });
+    }
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => activate(tab.getAttribute(tabAttr)));
+      tab.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        const currentIndex = tabs.indexOf(tab);
+        const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (currentIndex + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[nextIndex].focus();
+        tabs[nextIndex].click();
+      });
+    });
+    return activate;
+  }
+
+  const activateGuideTab = wireTabGroup("[data-guide-tab]", "data-guide-tab", "[data-guide-panel]", "data-guide-panel");
+  const activateWinTab = wireTabGroup("[data-win-tab]", "data-win-tab", "[data-win-panel]", "data-win-panel");
+
+  if (likelyPlatform === "win") {
+    activateSetupOs("win");
+    activateHandbookOs("win");
+  }
+
+  if (window.location.hash === "#windows-guide") {
+    activateHandbookOs("win");
+  }
+
+  document.querySelectorAll("[data-open-guide-os], [data-open-guide-tab], [data-open-win-tab]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      if (trigger.dataset.openGuideOs) {
+        activateHandbookOs(trigger.dataset.openGuideOs);
+      }
+      if (trigger.dataset.openGuideTab) {
+        activateHandbookOs("mac");
+        activateGuideTab(trigger.dataset.openGuideTab);
+      }
+      if (trigger.dataset.openWinTab) {
+        activateHandbookOs("win");
+        activateWinTab(trigger.dataset.openWinTab);
+      }
     });
   });
 
-  document.querySelectorAll("[data-open-guide-tab]").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      activateGuideTab(trigger.dataset.openGuideTab);
+  // Copy buttons for PowerShell / JSON / config.json code blocks.
+  function copyTextToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+        document.body.removeChild(area);
+        resolve();
+      } catch (err) {
+        document.body.removeChild(area);
+        reject(err);
+      }
+    });
+  }
+
+  document.querySelectorAll("[data-copy-code]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const codeEl = button.closest(".code-block")?.querySelector("pre code");
+      if (!codeEl) return;
+      try {
+        await copyTextToClipboard(codeEl.textContent);
+        button.textContent = "Copied ✓";
+        button.classList.add("is-copied");
+        window.setTimeout(() => {
+          button.textContent = "Copy";
+          button.classList.remove("is-copied");
+        }, 1800);
+      } catch {
+        button.textContent = "Copy failed";
+        window.setTimeout(() => {
+          button.textContent = "Copy";
+        }, 1800);
+      }
     });
   });
 
