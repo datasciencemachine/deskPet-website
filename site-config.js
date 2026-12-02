@@ -19,7 +19,7 @@ window.DESKPET_CONFIG = {
     },
     win: {
       available: true,
-      url: "https://github.com/datasciencemachine/deskPet-website/releases/download/untagged-a3ccf4e49fe9f9f4875a/shareable.zip",
+      url: "https://github.com/datasciencemachine/deskPet-website/releases/download/windows/shareable.zip",
       label: "Windows 10 / 11 (64-bit)"
     }
   },
