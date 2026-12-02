@@ -14,12 +14,12 @@ window.DESKPET_CONFIG = {
   builds: {
     mac: {
       available: true,
-      url: "https://github.com/datasciencemachine/deskPet-website/releases/latest/download/DeskPet.dmg",
+      url: "https://github.com/datasciencemachine/deskPet-website/releases/download/macOS/DeskPet.dmg",
       label: "macOS 14+ · Apple Silicon & Intel"
     },
     win: {
       available: true,
-      url: "https://github.com/datasciencemachine/deskPet-website/releases/latest/download/DeskPet-Setup.exe",
+      url: "https://github.com/datasciencemachine/deskPet-website/releases/download/untagged-a3ccf4e49fe9f9f4875a/shareable.zip",
       label: "Windows 10 / 11 (64-bit)"
     }
   },
