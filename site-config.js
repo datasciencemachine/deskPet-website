@@ -19,7 +19,7 @@ window.DESKPET_CONFIG = {
     },
     win: {
       available: true,
-      url: "https://github.com/datasciencemachine/deskPet-website/releases/download/windows/shareable.zip",
+      url: "https://github.com/datasciencemachine/deskPet-website/releases/download/windows_1.5/DeskPetSetup-1.5.exe",
       label: "Windows 10 / 11 (64-bit)"
     }
   },
